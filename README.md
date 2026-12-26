@@ -223,6 +223,8 @@ Clients that only compare vectors fetched from `/api/partner/embeddings` never d
 
 Run the local automated tests and build sample data with this: `./test/test.sh`
 
+* Requires npm
+
 * Note that this sometimes fails without reason and a rerun works, especially on "Load Claims Incrementally".
 
 * That creates a sample DB file ../endorser-ch-test-local.sqlite3 which you may then use as baseline data for running in dev mode by copying to ../endorser-ch-dev.sqlite3
