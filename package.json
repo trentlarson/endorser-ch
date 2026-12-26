@@ -7,6 +7,7 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
+    "postinstall": "patch-package",
     "start": "tsc && ts-node dist/index.js",
     "compile": "babel src --out-dir dist --delete-dir-on-start --source-maps inline --copy-files",
     "dev": "NODE_ENV=dev nodemon src --exec ts-node --config .nodemonrc.json | pino-pretty",
@@ -74,6 +75,7 @@
     "express-swagger-generator": "^1.1.11",
     "mocha": "^11.7.6",
     "nodemon": "^3.1.0",
+    "patch-package": "^8.0.1",
     "pino-pretty": "^2.2.2",
     "supertest": "^3.0.0",
     "ts-node": "^10.9.2",

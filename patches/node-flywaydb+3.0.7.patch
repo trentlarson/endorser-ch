@@ -1,0 +1,15 @@
+diff --git a/node_modules/node-flywaydb/lib/download.js b/node_modules/node-flywaydb/lib/download.js
+index 2369337..0f97a57 100644
+--- a/node_modules/node-flywaydb/lib/download.js
++++ b/node_modules/node-flywaydb/lib/download.js
+@@ -111,6 +111,10 @@ function saveCachedUrlToPath(destinationPath, url, downloadExpirationTimeMs) {
+ }
+ 
+ function nodePlatformToMavenSuffix() {
++    // Flyway publishes a native Apple Silicon build; the x64 one needs Rosetta.
++    if (os.platform() === 'darwin' && os.arch() === 'arm64') {
++        return 'macosx-arm64.tar.gz';
++    }
+     return ({
+         'win32': 'windows-x64.zip',
+         'linux': 'linux-x64.tar.gz',
